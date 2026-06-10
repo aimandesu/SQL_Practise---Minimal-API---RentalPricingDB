@@ -1,0 +1,9 @@
+namespace RentalPricing.Models;
+
+public class PropertyType
+{
+    public int Id { get; set; }
+    public string Type { get; set; } = null!;
+
+    public virtual ICollection<Property> Property { get; set; } = new List<Property>();
+}
