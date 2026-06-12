@@ -26,7 +26,11 @@ public static class PropertyEndpoints
         var parameters = new DynamicParameters();
         parameters.Add("@PageNumber",  query.PageNumber);
         parameters.Add("@PageSize",    query.PageSize);
-        parameters.Add("@IsDesc",      query.IsDescending);
+        
+        if (query.IsDescending != null)
+        {
+            parameters.Add("@IsDesc", query.IsDescending);
+        }
      
         if (!string.IsNullOrWhiteSpace(query.SortBy))
         {
