@@ -1,9 +1,12 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace RentalPricing.Models;
 
-public class FurnishingStatus
+public sealed class FurnishingStatus
 {
     public int Id { get; set; }
-    public string Status { get; set; } = null!;
+    [MaxLength(50)]
+    public string? Status { get; set; }
 
-    public virtual ICollection<Property> Property { get; set; } = new List<Property>();
+    public ICollection<Property> Property { get; set; } = new List<Property>();
 }

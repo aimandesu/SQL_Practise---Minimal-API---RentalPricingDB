@@ -6,9 +6,11 @@ using RentalPricing;
 using RentalPricing.Api.Endpoints;
 using RentalPricing.Helpers.Filter;
 using RentalPricing.Helpers.Response;
+using RentalPricing.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.ConfigureDiService();
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
@@ -22,6 +24,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.MapPropertyEndpoints();
+app.MapFurnishingStatusEndpoints();
 
 //--------------------------------------------redundant example--------------------------------------
 // app.MapGet("/property", async (
